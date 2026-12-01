@@ -1,13 +1,17 @@
 ---
 published: true
-home: true
-url: our-course-the-wedding-planner-experience
+home: false
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 title: 'Our course: The Wedding Planner Experience'
 description: 'This is how the first edition of our course for future wedding planners went: three days at the Palacio de Avilés learning how a real wedding is planned.'
 date: 2023-03-26
 category: nuestras-cosas
 cover: portada.jpg
 coverAlt: 'A class in one of the palace’s rooms: the students, seated at a long table with flowers, follow the lesson.'
+coverFocus: ''
 gallery:
   - src: aula-01.jpg
     alt: A work table set up in one of the palace’s rooms.
@@ -26,6 +30,8 @@ gallery:
   - src: dia-3.jpg
     alt: Bea and Vane congratulate a student at the end of the course.
 photoCredit: M2 Visual Studio
+url: our-course-the-wedding-planner-experience
+legacyPath: /nuestro-curso-wedding-planner-experience
 ---
 
 > “There is no greater competition in our profession than a bad wedding planner. We believe there is a lack of training and information about what our work really is.”

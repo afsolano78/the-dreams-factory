@@ -1,12 +1,17 @@
 ---
 published: true
-home: true
+home: false
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 title: 'Nuestro curso: The Wedding Planner Experience'
 description: 'Así fue la primera edición de nuestro curso para futuras wedding planners: tres días en el Palacio de Avilés aprendiendo cómo se organiza una boda de verdad.'
 date: 2023-03-26
 category: nuestras-cosas
 cover: portada.jpg
 coverAlt: 'Clase del curso en uno de los salones del palacio: las alumnas, sentadas a una mesa larga con flores, siguen la explicación.'
+coverFocus: ''
 gallery:
   - src: aula-01.jpg
     alt: Mesa de trabajo preparada en uno de los salones del palacio.
@@ -25,6 +30,7 @@ gallery:
   - src: dia-3.jpg
     alt: Bea y Vane felicitan a una alumna en el cierre del curso.
 photoCredit: M2 Visual Studio
+url: ''
 legacyPath: /nuestro-curso-wedding-planner-experience
 ---
 

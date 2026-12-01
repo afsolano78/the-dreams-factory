@@ -17,7 +17,7 @@ backend:
     uploadMedia: 'Panel: sube «{{path}}»'
     deleteMedia: 'Panel: borra «{{path}}»'
 
-logo_url: /favicon.svg
+logo_url: /favicon-96.png
 
 # Fotos: se guardan junto a cada boda o entrada. Al subirlas, el panel las pasa a WebP y las reduce a 2400 px como
 # mucho (la web las vuelve a optimizar al publicar).
@@ -63,6 +63,7 @@ collections:
     view_filters:
       - { label: Borradores, field: published, pattern: false }
       - { label: Publicadas, field: published, pattern: true }
+      - { label: En la página principal, field: home, pattern: true }
     i18n: true
     fields:
       - name: published
@@ -72,6 +73,45 @@ collections:
         required: false
         i18n: duplicate
         hint: 'Mientras esté desactivada, la boda se guarda pero no sale en la web: podéis ir preparándola. Activadla y guardad cuando esté lista.'
+      - name: home
+        label: Mostrar en la página principal
+        widget: boolean
+        default: false
+        required: false
+        i18n: duplicate
+        hint: 'Si está publicada, puede salir en la página principal, donde caben 6 bodas. Si marcáis menos de 6, los huecos libres se completan con otras bodas publicadas. Si marcáis más, alguna se queda fuera.'
+      - name: homePosition
+        label: Posición en la página principal (opcional)
+        widget: select
+        required: false
+        dropdown_threshold: 1
+        i18n: duplicate
+        options:
+          - { label: '1 · Hueco grande (foto horizontal)', value: 1 }
+          - { label: '2 · Hueco apaisado (foto horizontal)', value: 2 }
+          - { label: '3 · Hueco alto (foto vertical)', value: 3 }
+          - { label: '4 · Hueco algo apaisado (foto horizontal)', value: 4 }
+          - { label: '5 · Hueco estrecho (foto vertical)', value: 5 }
+          - { label: '6 · Hueco casi cuadrado (motivo centrado)', value: 6 }
+        hint: 'El hueco exacto que ocupa (en el móvil cambia el recorte). Con «(Ninguno)», sin posición. No cambia el orden de la página de bodas. Las marcadas sin posición van a los huecos libres, según su «Orden en el listado». Si dos bodas tienen la misma posición, se la queda la de número más bajo en ese orden y la otra cuenta como si no tuviera posición.'
+      - name: homePhoto
+        label: Foto para la página principal (opcional)
+        widget: image
+        required: false
+        i18n: duplicate
+        hint: 'Si se deja vacía, se usa la foto del listado. Para el hueco grande, mejor de unos 2000 px de ancho. Las iniciales van sobre la parte de abajo: mejor que ahí no haya caras.'
+      - name: homeAlt
+        label: Qué se ve en la foto para la página principal (opcional)
+        widget: string
+        required: false
+        i18n: true
+        hint: Una frase corta, solo si habéis puesto una foto en el campo anterior. La leen quienes no ven la imagen y Google.
+      - name: homeFocus
+        label: Punto de la foto para la página principal que no se recorta (opcional)
+        widget: string
+        required: false
+        i18n: duplicate
+        hint: 'Solo para la foto de la página principal. Horizontal y vertical en %, por ejemplo «50% 30%». Vacío = el centro.'
       - { name: couple, label: Pareja (iniciales), widget: string, i18n: duplicate, hint: 'Por ejemplo: «I & A».' }
       - { name: place, label: Lugar, widget: string, i18n: duplicate, hint: 'Lugar y zona separados por « · », por ejemplo: «Palacio de La Riega · Gijón».' }
       - name: description
@@ -243,6 +283,7 @@ collections:
     view_filters:
       - { label: Borradores, field: published, pattern: false }
       - { label: Publicadas, field: published, pattern: true }
+      - { label: En la página principal, field: home, pattern: true }
     i18n: true
     fields:
       - name: published
@@ -252,6 +293,44 @@ collections:
         required: false
         i18n: duplicate
         hint: 'Mientras esté desactivada, la entrada se guarda pero no sale en la web: podéis ir preparándola. Activadla y guardad cuando esté lista.'
+      - name: home
+        label: Mostrar en la página principal
+        widget: boolean
+        default: false
+        required: false
+        i18n: duplicate
+        hint: 'Si está publicada, puede salir en la página principal, donde caben 5 entradas. Si marcáis menos de 5, los huecos libres se completan con las publicadas más recientes. Si marcáis más, alguna se queda fuera.'
+      - name: homePosition
+        label: Posición en la página principal (opcional)
+        widget: select
+        required: false
+        dropdown_threshold: 1
+        i18n: duplicate
+        options:
+          - { label: '1 · Hueco grande, con el resumen', value: 1 }
+          - { label: '2 · Hueco pequeño', value: 2 }
+          - { label: '3 · Hueco pequeño', value: 3 }
+          - { label: '4 · Hueco pequeño', value: 4 }
+          - { label: '5 · Hueco pequeño', value: 5 }
+        hint: 'Lo normal es dejarla sin posición («(Ninguno)»): las marcadas salen de la más reciente a la más antigua. Elegid un hueco solo para fijar una entrada ahí. Si dos tienen la misma posición, se la queda la más reciente y la otra cuenta como si no tuviera posición.'
+      - name: homePhoto
+        label: Foto para la página principal (opcional)
+        widget: image
+        required: false
+        i18n: duplicate
+        hint: 'Si se deja vacía, se usa la foto de portada. El título va sobre la parte de abajo: mejor que ahí no haya caras.'
+      - name: homeAlt
+        label: Qué se ve en la foto para la página principal (opcional)
+        widget: string
+        required: false
+        i18n: true
+        hint: Una frase corta, solo si habéis puesto una foto en el campo anterior. La leen quienes no ven la imagen y Google.
+      - name: homeFocus
+        label: Punto de la foto para la página principal que no se recorta (opcional)
+        widget: string
+        required: false
+        i18n: duplicate
+        hint: 'Solo para la foto de la página principal. Horizontal y vertical en %, por ejemplo «50% 30%». Vacío = el centro.'
       - { name: title, label: Título, widget: string, i18n: true }
       - name: description
         label: Resumen

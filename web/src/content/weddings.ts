@@ -11,6 +11,7 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/routes';
+import type { HomePick } from '../lib/home-picks';
 
 type T = Record<Lang, string>;
 export type WeddingPhoto = { src: ImageMetadata; alt: T; focus?: string };
@@ -27,6 +28,8 @@ export type Wedding = {
   service?: Service;
   photographer: string;
   cover: WeddingPhoto;
+  /** Portada de la web: si está marcada, en qué hueco y con qué foto (la suya o, si no tiene, la del listado). */
+  home: HomePick & { photo: WeddingPhoto };
   /** Descripción para Google y redes (unos 150 caracteres). Si falta, se compone con la pareja, el lugar y la zona. */
   description?: T;
   /** Solo las bodas con fotos en la galería. */
@@ -122,13 +125,19 @@ function toWedding(folder: string, es: Entry, en: Entry = es): Wedding {
   const e = es.data;
   const n = en.data;
   const photo = (src: ImageMetadata, altEs: string, altEn: string, focus?: string): WeddingPhoto => ({ src, alt: { es: altEs, en: altEn || altEs }, focus });
+  const cover = photo(e.cover, e.coverAlt, n.coverAlt, e.coverFocus);
   const wedding: Wedding = {
     slug: { es: e.url || folder, en: n.url || folder },
     couple: e.couple,
     place: e.place,
     service: e.service,
     photographer: e.photographer,
-    cover: photo(e.cover, e.coverAlt, n.coverAlt, e.coverFocus),
+    cover,
+    home: {
+      home: e.home,
+      position: e.homePosition,
+      photo: e.homePhoto ? photo(e.homePhoto, e.homeAlt ?? '', n.homeAlt ?? '', e.homeFocus ?? undefined) : cover,
+    },
     description: e.description ? { es: e.description, en: n.description || e.description } : undefined,
   };
   if (e.gallery.length) {
@@ -170,6 +179,3 @@ export function weddingHref(w: Wedding, lang: Lang): string {
   const base = lang === 'es' ? '/bodas/' : '/en/weddings/';
   return w.page ? `${base}${w.slug[lang]}/` : base;
 }
-
-/** La boda de una pareja (por sus iniciales, como aparecen en la portada). */
-export const weddingByCouple = async (couple: string) => (await getWeddings()).find((w) => w.couple === couple);

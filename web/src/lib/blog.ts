@@ -62,10 +62,10 @@ export const blogUi: Record<Lang, {
 export const folderOf = (p: Post) => p.id.split('/')[0];
 export const langOf = (p: Post) => p.id.split('.').pop() as Lang;
 
-/** Entradas publicadas de un idioma (sin borradores), de la más reciente a la más antigua. */
+/** Entradas publicadas de un idioma (sin borradores), de la más reciente a la más antigua (misma fecha: por carpeta). */
 export async function getPosts(lang: Lang): Promise<Post[]> {
   const all = await getCollection('blog', (p) => langOf(p) === lang && p.data.published);
-  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || folderOf(a).localeCompare(folderOf(b)));
 }
 
 /** Dirección de la entrada: en español, la carpeta; en inglés, su `url` (o la carpeta, si no la tiene). */
@@ -81,9 +81,4 @@ export const formatDate = (d: Date, lang: Lang) =>
 /** La misma entrada en el otro idioma (la de la misma carpeta). */
 export async function translationOf(p: Post, lang: Lang): Promise<Post | undefined> {
   return (await getPosts(lang)).find((o) => folderOf(o) === folderOf(p));
-}
-
-/** Entrada por su carpeta, para enlazarla desde otras páginas (p. ej. la portada). */
-export async function postByKey(key: string, lang: Lang): Promise<Post | undefined> {
-  return (await getPosts(lang)).find((p) => folderOf(p) === key);
 }

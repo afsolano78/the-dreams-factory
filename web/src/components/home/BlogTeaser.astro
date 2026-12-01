@@ -3,9 +3,8 @@
   Blog en portada, en mosaico: fotos a sangre con el título encima.
   La primera entrada va grande (con su resumen) y las otras cuatro, pequeñas a su alrededor.
 
-  Las entradas elegidas en content/home.ts solo salen si siguen publicadas en el blog (si Bea y Vane las pasan a
-  borrador desde el panel, desaparecen de aquí). Los huecos que dejan se rellenan con las entradas publicadas más
-  recientes, con su título, resumen y foto del blog.
+  Cuáles salen, en qué hueco y con qué foto se elige en el panel (ver lib/home-picks.ts). El título, el resumen, el
+  tema y los minutos de lectura son los de cada entrada.
 */
 import { Picture } from 'astro:assets';
 import SectionHeading from '../SectionHeading.astro';
@@ -13,29 +12,26 @@ import Button from '../Button.astro';
 import SectionEdge from '../SectionEdge.astro';
 import { path, type Lang } from '../../i18n/routes';
 import type { HomeContent } from '../../content/home';
-import { getPosts, folderOf, postHref, readingMinutes, blogUi } from '../../lib/blog';
+import { getPosts, postHref, readingMinutes, blogUi } from '../../lib/blog';
+import { pickForHome } from '../../lib/home-picks';
 
 interface Props { lang: Lang; c: HomeContent['blog'] }
 const { lang, c } = Astro.props;
 const reading = (n: number) => c.readingTime.replace('{n}', String(n));
 const TOTAL = 5;
-const published = await getPosts(lang);
-const byFolder = new Map(published.map((e) => [folderOf(e), e]));
-/** Elegidas que siguen publicadas y, detrás, las más recientes que no estén ya. */
-const chosen = c.posts.filter((p) => byFolder.has(p.post)).map((p) => ({ ...p, href: postHref(byFolder.get(p.post)!) }));
-const used = new Set(chosen.map((p) => p.post));
-const extra = published
-  .filter((e) => !used.has(folderOf(e)))
-  .map((e) => ({
-    post: folderOf(e),
-    category: blogUi[lang].categories[e.data.category],
-    title: e.data.title,
-    excerpt: e.data.description,
+const posts = pickForHome(await getPosts(lang), TOTAL, (e) => ({ home: e.data.home, position: e.data.homePosition })).map((e) => {
+  const { data } = e;
+  return {
+    category: blogUi[lang].categories[data.category],
+    title: data.title,
+    excerpt: data.description,
     minutes: readingMinutes(e),
-    photo: { src: e.data.cover, alt: e.data.coverAlt },
+    photo: data.homePhoto
+      ? { src: data.homePhoto, alt: data.homeAlt ?? '', focus: data.homeFocus }
+      : { src: data.cover, alt: data.coverAlt, focus: data.coverFocus },
     href: postHref(e),
-  }));
-const posts = [...chosen, ...extra].slice(0, TOTAL);
+  };
+});
 ---
 
 <section class="section-y relative isolate bg-white">
@@ -58,6 +54,7 @@ const posts = [...chosen, ...extra].slice(0, TOTAL);
                 sizes={featured ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
                 formats={['avif', 'webp']}
                 class="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none"
+                style={p.photo.focus ? `object-position:${p.photo.focus}` : undefined}
                 data-parallax={featured ? '6' : undefined}
               />
               <span class="mosaic-shade absolute inset-0 -z-10" aria-hidden="true"></span>

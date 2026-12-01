@@ -1,5 +1,8 @@
 ---
 published: true
+home: true
+homePhoto: pagina-principal.jpg
+homeAlt: Mesa de boda al aire libre con velas, flores silvestres y copas doradas.
 title: La organización de bodas en Asturias
 description: Cada vez más parejas de fuera eligen Asturias para casarse. Así organizamos bodas a distancia sin que se note un solo kilómetro.
 date: 2017-02-28

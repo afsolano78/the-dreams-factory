@@ -1,5 +1,7 @@
 ---
 published: true
+home: true
+homePosition: 1
 couple: N & T
 place: Arenas de Cabrales · Picos de Europa
 order: 30

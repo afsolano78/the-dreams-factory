@@ -1,5 +1,7 @@
 ---
 published: true
+home: true
+homePosition: 4
 couple: O & D
 place: Hacienda de la Llorea · Gijón
 description: ''

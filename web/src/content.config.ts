@@ -9,12 +9,27 @@
  *
  * Las fotos se escriben con su nombre («portada.jpg», como las guarda el panel) o con ruta relativa («./portada.jpg»).
  */
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /** «foto.jpg» → «./foto.jpg» (Astro necesita la ruta relativa para optimizar la imagen). */
 const rel = (v: unknown) => (typeof v === 'string' && v && !/^(\.{1,2}\/|\/|https?:)/.test(v) ? `./${v}` : v);
+
+/**
+ * Portada de la web (bodas y blog): si sale, en qué hueco y con qué foto. Cómo se reparten los huecos:
+ * src/lib/home-picks.ts. El panel guarda vacíos ('' o null) los campos opcionales sin rellenar.
+ */
+const homeFields = (image: SchemaContext['image']) => ({
+  /** «Mostrar en la página principal». */
+  home: z.preprocess((v) => v === true, z.boolean()),
+  /** Hueco de la portada, desde 1 (0 = sin posición). */
+  homePosition: z.preprocess((v) => Number(v) || 0, z.number()),
+  /** Foto para la portada (si no hay, la de `cover`, con su texto y su punto de recorte). */
+  homePhoto: z.preprocess((v) => rel(v) || undefined, image().optional()),
+  homeAlt: z.string().nullish(),
+  homeFocus: z.string().nullish(),
+});
 
 /** El id de cada archivo es «<carpeta>/index.<idioma>» (sin la extensión). */
 const loader = (base: string) =>
@@ -37,6 +52,7 @@ const blog = defineCollection({
       cover: z.preprocess(rel, image()),
       coverAlt: z.string().default(''),
       coverFocus: z.string().optional(),
+      ...homeFields(image),
       /** Fotos de la entrada (se muestran en una galería al final del texto). */
       gallery: z.array(z.object({ src: z.preprocess(rel, image()), alt: z.string().default('') })).default([]),
       /** Autor de las fotos de la galería. */
@@ -72,6 +88,7 @@ const weddings = defineCollection({
       cover: z.preprocess(rel, image()),
       coverAlt: z.string().default(''),
       coverFocus: z.string().optional(),
+      ...homeFields(image),
       /** Foto grande de la cabecera de su página (si no hay, la del listado). */
       hero: z.preprocess((v) => rel(v) || undefined, image().optional()),
       heroAlt: z.string().optional(),

@@ -1,5 +1,7 @@
 ---
 published: true
+home: true
+homePosition: 6
 url: a-and-m-palacio-de-moutas
 couple: A & M
 place: Palacio de Moutas

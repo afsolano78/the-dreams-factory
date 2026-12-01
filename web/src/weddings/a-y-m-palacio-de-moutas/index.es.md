@@ -1,5 +1,7 @@
 ---
 published: true
+home: true
+homePosition: 6
 couple: A & M
 place: Palacio de Moutas
 order: 20

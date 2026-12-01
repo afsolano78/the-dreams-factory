@@ -1,6 +1,8 @@
 ---
 /*
   Bodas en la portada: collage de revista con fotos de tamaños distintos y un hueco con el enlace a todas las bodas.
+  Cuáles salen, en qué hueco y con qué foto se elige en el panel (ver lib/home-picks.ts). Si cambia la forma de los
+  huecos, hay que cambiar también sus nombres en el panel (homePosition, en public/admin/config.yml) y en PANEL.md.
 */
 import { Picture } from 'astro:assets';
 import SectionHeading from '../SectionHeading.astro';
@@ -8,15 +10,18 @@ import Button from '../Button.astro';
 import { path, type Lang } from '../../i18n/routes';
 import type { HomeContent } from '../../content/home';
 import { getWeddings, weddingHref } from '../../content/weddings';
+import { pickForHome } from '../../lib/home-picks';
 
 interface Props { lang: Lang; c: HomeContent['weddings'] }
 const { lang, c } = Astro.props;
-const weddings = await getWeddings();
-/** Cada boda enlaza a su página si ya la tiene; si no, al listado. */
-const href = (couple: string) => {
-  const w = weddings.find((x) => x.couple === couple);
-  return w ? weddingHref(w, lang) : path('weddings', lang);
-};
+/** Huecos del collage (posiciones en el <style>). Cada boda enlaza a su página si ya la tiene; si no, al listado. */
+const TOTAL = 6;
+const items = pickForHome(await getWeddings(), TOTAL, (w) => w.home).map((w) => ({
+  couple: w.couple,
+  place: w.place,
+  photo: w.home.photo,
+  href: weddingHref(w, lang),
+}));
 const formats: ('avif' | 'webp')[] = ['avif', 'webp'];
 const pos = (focus?: string) => (focus ? `object-position:${focus}` : undefined);
 ---
@@ -31,17 +36,17 @@ const pos = (focus?: string) => (focus ? `object-position:${focus}` : undefined)
     <!-- Collage: tamaños distintos (posiciones en el <style>); el último hueco enlaza a todas las bodas. -->
     <ul class="wed-collage">
       {
-        c.items.map((w, i) => (
+        items.map((w, i) => (
           <li data-reveal style={`--reveal-delay:${(i % 3) * 120}ms`}>
-            <a href={href(w.couple)} class="collage-item group">
+            <a href={w.href} class="collage-item group">
               <Picture
                 src={w.photo.src}
-                alt={w.photo.alt}
+                alt={w.photo.alt[lang]}
                 widths={[480, 800, 1200, 1600]}
                 sizes={i === 0 ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 34vw, 50vw'}
                 formats={formats}
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-                style={pos(w.focus)}
+                style={pos(w.photo.focus)}
               />
               <span class="collage-shade" aria-hidden="true"></span>
               <span class="collage-caption photo-text">
@@ -64,7 +69,7 @@ const pos = (focus?: string) => (focus ? `object-position:${focus}` : undefined)
 </section>
 
 <style>
-  /* Móvil y tableta: 2 columnas; la primera foto a todo el ancho y la vertical (I & A) el doble de alta. */
+  /* Móvil y tableta: 2 columnas; la primera foto a todo el ancho y la tercera (vertical) el doble de alta. */
   .wed-collage {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

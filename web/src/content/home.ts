@@ -12,12 +12,6 @@ import srvIntegral from '../assets/photos/servicio-integral-carpa.jpg';
 import srvDiseno from '../assets/photos/servicio-diseno-menu.jpg';
 import srvDiaB from '../assets/photos/servicio-dia-b-novia-mesa.jpg';
 import srvCelebraciones from '../assets/photos/servicio-celebraciones-manos.jpg';
-import bodaNyT from '../assets/photos/boda-nyt-arenas-de-cabrales.jpg';
-import bodaIyA from '../assets/photos/boda-iya-palacio-la-riega.jpg';
-import bodaByD from '../assets/photos/boda-byd-ermita-de-deva.jpg';
-import bodaOyD from '../assets/photos/boda-oyd-hacienda-la-llorea.jpg';
-import bodaAyM from '../assets/photos/boda-aym-palacio-de-moutas.jpg';
-import bodaGyEJ from '../assets/photos/boda-gej-puebloastur.jpg';
 // La foto de fondo de cada opinión es siempre de la boda de quien la firma.
 import opDavidGerman from '../assets/photos/opiniones/david-german.jpg';
 import opMartaOmar from '../assets/photos/opiniones/marta-omar.jpg';
@@ -27,11 +21,6 @@ import opMariaGaspar from '../assets/photos/opiniones/maria-gaspar.jpg';
 import nosotras from '../assets/photos/nosotras-bea-vane.jpg';
 import nosotrasRetrato from '../assets/photos/nosotras-bea-vane-retrato.jpg';
 import cursoEdicion from '../assets/photos/curso-edicion.jpg';
-import blogCeremonia from '../assets/photos/blog-ceremonia-civil.jpg';
-import blogLettering from '../assets/photos/blog-lettering.jpg';
-import blogEncuentro from '../assets/photos/blog-encuentro-dreams.jpg';
-import blogAsturias from '../assets/photos/blog-organizacion-asturias.jpg';
-import blogTelva from '../assets/photos/blog-editorial-telva.jpg';
 
 type Link = { label: string; to: RouteKey };
 type Photo = { src: ImageMetadata; alt: string };
@@ -105,9 +94,9 @@ export interface HomeContent {
      */
     items: { title: string; text: string; anchor: string; photo: Photo; level?: string; apart?: boolean; focus?: string }[];
   };
-  /** Seis bodas destacadas. Las fotos en blanco y negro van en filas y columnas distintas. */
   /** `viewLabel`: rótulo que aparece sobre la foto al pasar el ratón («Ver la boda»). */
-  weddings: { eyebrow: string; title: string; cta: Link; viewLabel: string; items: { couple: string; place: string; photo: Photo; focus?: string }[] };
+  /** Las bodas y las entradas del blog que salen en la portada se eligen en el panel (ver lib/home-picks.ts). */
+  weddings: { eyebrow: string; title: string; cta: Link; viewLabel: string };
   reviews: {
     eyebrow: string;
     /** Aviso de traducción (solo en inglés). */
@@ -134,12 +123,6 @@ export interface HomeContent {
     eyebrow: string; title: string; cta: Link;
     /** «{n} min de lectura». */
     readingTime: string;
-    /**
-     * Mosaico: la primera entrada va grande y con su resumen (`excerpt`); el resto solo muestra el título.
-     * `minutes`: tiempo de lectura calculado sobre el texto real de la entrada (200 palabras/min).
-     */
-    /** `post`: carpeta de la entrada en el blog (src/blog/<carpeta>), para enlazarla. */
-    posts: { post: string; category: string; title: string; excerpt: string; minutes: number; photo: Photo }[];
   };
 }
 
@@ -193,14 +176,6 @@ export const home: Record<Lang, HomeContent> = {
       title: 'Días que *seguimos recordando*',
       cta: { label: 'Ver todas las bodas', to: 'weddings' },
       viewLabel: 'Ver la boda',
-      items: [
-        { couple: 'N & T', place: 'Arenas de Cabrales · Picos de Europa', photo: { src: bodaNyT, alt: 'N y T se besan en una carpa iluminada con guirnaldas.' } },
-        { couple: 'B & D', place: 'Ermita de Deva · Gijón', photo: { src: bodaByD, alt: 'Retrato en blanco y negro de B y D.' } },
-        { couple: 'I & A', place: 'Palacio de La Riega · Gijón', photo: { src: bodaIyA, alt: 'I y A pasean por el jardín del Palacio de La Riega.' } },
-        { couple: 'O & D', place: 'Hacienda de la Llorea · Gijón', photo: { src: bodaOyD, alt: 'O y D se abrazan en un jardín decorado con flores silvestres y alfombras.' } },
-        { couple: 'G & EJ', place: 'Puebloastur', photo: { src: bodaGyEJ, alt: 'Retrato en blanco y negro de G y EJ con las montañas de fondo.' }, focus: '45% 40%' },
-        { couple: 'A & M', place: 'Palacio de Moutas', photo: { src: bodaAyM, alt: 'A y M sonríen con el ramo de novia en las manos.' }, focus: '50% 40%' },
-      ],
     },
     reviews: {
       eyebrow: 'Lo que dicen las parejas',
@@ -239,13 +214,6 @@ export const home: Record<Lang, HomeContent> = {
       title: 'Ideas y consejos *para vuestra boda*',
       cta: { label: 'Ir al blog', to: 'blog' },
       readingTime: '{n} min de lectura',
-      posts: [
-        { post: 'organizacion-de-bodas-en-asturias', category: 'Consejos', title: 'La organización de bodas en Asturias', excerpt: 'Cada vez más parejas de fuera eligen Asturias para casarse. Así organizamos bodas a distancia sin que se note ni un kilómetro.', minutes: 3, photo: { src: blogAsturias, alt: 'Mesa de boda al aire libre con velas, flores silvestres y copas doradas.' } },
-        { post: 'ceremonia-civil-fria', category: 'Consejos', title: '¿Una ceremonia civil fría? Ni mucho menos', excerpt: 'Música, palabras de quienes más os quieren y el lugar que soñéis: así una ceremonia civil se convierte en la vuestra.', minutes: 1, photo: { src: blogCeremonia, alt: 'Ceremonia civil al aire libre.' } },
-        { post: 'editorial-nh-palacio-de-ferrera-telva-novias', category: 'Inspiración', title: 'Editorial en el NH Palacio de Ferrera para Telva Novias', excerpt: 'Rosa cuarzo, granates y verdes en un palacio de Avilés con salón invernadero: así creamos esta editorial para Telva Novias.', minutes: 2, photo: { src: blogTelva, alt: 'Detalle del vestido de novia, con cuerpo de flores bordadas y capa de plumas.' } },
-        { post: 'el-lettering-en-tu-boda', category: 'Inspiración', title: 'El lettering en tu boda', excerpt: 'Aprendimos lettering con Naranjas Chinas y os contamos por qué la papelería escrita a mano marca la diferencia.', minutes: 2, photo: { src: blogLettering, alt: 'Letras dibujadas a mano con la palabra «Hand lettering».' } },
-        { post: 'encuentro-dreams-el-peinado-de-tu-boda', category: 'Nuestras cosas', title: 'Encuentros Dreams: el peinado de tu boda', excerpt: 'Una mañana de domingo con futuras novias, tendencias en peinados y tocados, y una mesa dulce irresistible.', minutes: 2, photo: { src: blogEncuentro, alt: 'Mesa preparada para el encuentro con futuras novias.' } },
-      ],
     },
   },
 
@@ -298,14 +266,6 @@ export const home: Record<Lang, HomeContent> = {
       title: 'Days we *still remember*',
       cta: { label: 'See all weddings', to: 'weddings' },
       viewLabel: 'See the wedding',
-      items: [
-        { couple: 'N & T', place: 'Arenas de Cabrales · Picos de Europa', photo: { src: bodaNyT, alt: 'N and T kiss under a marquee lit with string lights.' } },
-        { couple: 'B & D', place: 'Ermita de Deva · Gijón', photo: { src: bodaByD, alt: 'Black-and-white portrait of B and D.' } },
-        { couple: 'I & A', place: 'Palacio de La Riega · Gijón', photo: { src: bodaIyA, alt: 'I and A walk through the gardens of Palacio de La Riega.' } },
-        { couple: 'O & D', place: 'Hacienda de la Llorea · Gijón', photo: { src: bodaOyD, alt: 'O and D embrace in a garden styled with wild flowers and rugs.' } },
-        { couple: 'G & EJ', place: 'Puebloastur', photo: { src: bodaGyEJ, alt: 'Black-and-white portrait of G and EJ with the mountains behind them.' }, focus: '45% 40%' },
-        { couple: 'A & M', place: 'Palacio de Moutas', photo: { src: bodaAyM, alt: 'A and M smile, holding the bridal bouquet.' }, focus: '50% 40%' },
-      ],
     },
     reviews: {
       eyebrow: 'Kind words',
@@ -345,13 +305,6 @@ export const home: Record<Lang, HomeContent> = {
       title: 'Ideas and advice *for your wedding*',
       cta: { label: 'Go to the blog', to: 'blog' },
       readingTime: '{n} min read',
-      posts: [
-        { post: 'organizacion-de-bodas-en-asturias', category: 'Advice', title: 'Planning a wedding in Asturias', excerpt: 'More and more couples from elsewhere choose Asturias for their wedding. Here’s how we plan weddings from afar without the distance ever showing.', minutes: 3, photo: { src: blogAsturias, alt: 'An outdoor wedding table with candles, wild flowers and gold-rimmed glasses.' } },
-        { post: 'ceremonia-civil-fria', category: 'Advice', title: 'A cold civil ceremony? Far from it', excerpt: 'Music, words from the people who love you most and the place of your dreams: that’s how a civil ceremony becomes truly yours.', minutes: 1, photo: { src: blogCeremonia, alt: 'An outdoor civil ceremony.' } },
-        { post: 'editorial-nh-palacio-de-ferrera-telva-novias', category: 'Inspiration', title: 'An editorial at NH Palacio de Ferrera for Telva Novias', excerpt: 'Rose quartz, garnet and greens in an Avilés palace with a glasshouse ballroom: the story behind our editorial for Telva Novias.', minutes: 2, photo: { src: blogTelva, alt: 'Detail of the wedding dress, with an embroidered floral bodice and a feather cape.' } },
-        { post: 'el-lettering-en-tu-boda', category: 'Inspiration', title: 'Hand lettering at your wedding', excerpt: 'We learned hand lettering with Naranjas Chinas, and here’s why handwritten stationery makes all the difference.', minutes: 2, photo: { src: blogLettering, alt: 'Hand-drawn letters spelling “Hand lettering”.' } },
-        { post: 'encuentro-dreams-el-peinado-de-tu-boda', category: 'Our news', title: 'Dreams Meet-up: your wedding hairstyle', excerpt: 'A Sunday morning with brides-to-be, the latest hairstyles and headpieces, and an irresistible sweet table.', minutes: 2, photo: { src: blogEncuentro, alt: 'A table set for a meet-up with brides-to-be.' } },
-      ],
     },
   },
 };

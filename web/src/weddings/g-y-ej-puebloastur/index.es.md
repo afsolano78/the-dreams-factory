@@ -1,5 +1,7 @@
 ---
 published: true
+home: true
+homePosition: 5
 couple: G & EJ
 place: Puebloastur
 description: ''

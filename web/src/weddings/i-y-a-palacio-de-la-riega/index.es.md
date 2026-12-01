@@ -1,5 +1,7 @@
 ---
 published: true
+home: true
+homePosition: 3
 couple: I & A
 place: Palacio de La Riega · Gijón
 order: 10

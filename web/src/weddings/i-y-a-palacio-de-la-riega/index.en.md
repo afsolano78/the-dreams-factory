@@ -1,5 +1,7 @@
 ---
 published: true
+home: true
+homePosition: 3
 url: i-and-a-palacio-de-la-riega
 couple: I & A
 place: Palacio de La Riega · Gijón

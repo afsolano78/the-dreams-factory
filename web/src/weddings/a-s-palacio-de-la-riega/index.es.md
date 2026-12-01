@@ -1,5 +1,10 @@
 ---
 published: true
+home: true
+homePosition: 3
+homePhoto: AITANA & STEVEN WEDDING1131©JFK.webp
+homeAlt: ''
+homeFocus: ''
 couple: A&S
 place: Palacio de La Riega
 description: ''

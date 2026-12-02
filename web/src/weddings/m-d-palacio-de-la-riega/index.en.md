@@ -1,7 +1,7 @@
 ---
 published: true
 home: true
-homePosition: null
+homePosition: 2
 homePhoto: Marcos y Dom ©JFK02.webp
 homeAlt: ''
 homeFocus: ''

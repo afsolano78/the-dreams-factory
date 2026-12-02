@@ -1,5 +1,10 @@
 ---
 published: true
+home: true
+homePosition: 4
+homePhoto: Alejandra & Peter ©JFK0285.webp
+homeAlt: ''
+homeFocus: ''
 couple: A&P
 place: Palacio Ruaquince. Oviedo
 description: ''

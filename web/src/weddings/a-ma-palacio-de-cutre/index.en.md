@@ -4,7 +4,7 @@ home: true
 homePosition: 1
 homePhoto: Adela+Miguel_boda_0537_websize.webp
 homeAlt: ''
-homeFocus: ''
+homeFocus: NO recortar cabeza. Recortar 10% parte inferior
 couple: A & MA
 place: Palacio de Cutre
 description: ''

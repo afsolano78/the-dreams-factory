@@ -1,5 +1,10 @@
 ---
 published: true
+home: true
+homePosition: 1
+homePhoto: Adela+Miguel_boda_0537_websize.webp
+homeAlt: ''
+homeFocus: ''
 couple: A & MA
 place: Palacio de Cutre
 description: ''

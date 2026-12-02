@@ -1,5 +1,10 @@
 ---
 published: true
+home: true
+homePosition: 5
+homePhoto: R&J_BODA_423.webp
+homeAlt: ''
+homeFocus: ''
 couple: R & J
 place: Casona de Amandi
 description: ''

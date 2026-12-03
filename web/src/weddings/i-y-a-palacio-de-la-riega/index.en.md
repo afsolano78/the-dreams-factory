@@ -2,15 +2,20 @@
 published: true
 home: true
 homePosition: 3
-url: i-and-a-palacio-de-la-riega
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: I & A
 place: Palacio de La Riega · Gijón
-order: 10
+description: ''
+order: 140
+service: ''
 photographer: Darío Martínez
 video: Héctor Torra
 season: Autumn
 cover: portada.jpg
 coverAlt: I and A stroll through the gardens of Palacio de La Riega.
+coverFocus: ''
 hero: cabecera.jpg
 heroAlt: I and A leave the church to confetti and applause from their guests.
 heroFocus: 50% 45%
@@ -76,6 +81,7 @@ credits:
     name: Barbareando
   - role: Make-up
     name: María Bernabeu
+url: i-and-a-palacio-de-la-riega
 ---
 
 I and A had the wedding of their dreams with Gijón at their feet.

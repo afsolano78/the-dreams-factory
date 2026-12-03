@@ -2,14 +2,20 @@
 published: true
 home: true
 homePosition: 3
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: I & A
 place: Palacio de La Riega · Gijón
-order: 10
+description: ''
+order: 140
+service: ''
 photographer: Darío Martínez
 video: Héctor Torra
 season: Otoño
 cover: portada.jpg
 coverAlt: I y A pasean por el jardín del Palacio de La Riega.
+coverFocus: ''
 hero: cabecera.jpg
 heroAlt: I y A salen de la iglesia entre confeti y aplausos de sus invitados.
 heroFocus: 50% 45%
@@ -75,6 +81,7 @@ credits:
     name: Barbareando
   - role: Maquillaje
     name: María Bernabeu
+url: ''
 ---
 
 I y A tuvieron su boda soñada con Gijón a sus pies.

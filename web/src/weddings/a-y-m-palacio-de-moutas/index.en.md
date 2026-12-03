@@ -2,10 +2,14 @@
 published: true
 home: true
 homePosition: 6
-url: a-and-m-palacio-de-moutas
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: A & M
 place: Palacio de Moutas
-order: 20
+description: ''
+order: 100
+service: ''
 photographer: M2 Visual Studio
 video: Perspective
 season: Winter
@@ -14,6 +18,7 @@ coverAlt: A and M smile, holding the bridal bouquet.
 coverFocus: 50% 40%
 hero: cabecera.jpg
 heroAlt: A and M, smiling and arm in arm in the palace garden.
+heroFocus: ''
 gallery:
   - src: 01.jpg
     alt: The bouquet of cotton, eucalyptus and burgundy flowers.
@@ -78,6 +83,7 @@ credits:
     name: Bodas y Eventos
   - role: Hair and make-up
     name: MT Belleza
+url: a-and-m-palacio-de-moutas
 ---
 
 A and M shared their love of Christmas with us, and we turned their wedding into the prelude to the festive season.

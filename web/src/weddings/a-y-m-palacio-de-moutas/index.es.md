@@ -2,9 +2,14 @@
 published: true
 home: true
 homePosition: 6
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: A & M
 place: Palacio de Moutas
-order: 20
+description: ''
+order: 100
+service: ''
 photographer: M2 Visual Studio
 video: Perspective
 season: Invierno
@@ -13,6 +18,7 @@ coverAlt: A y M sonríen con el ramo de novia en las manos.
 coverFocus: 50% 40%
 hero: cabecera.jpg
 heroAlt: A y M, sonrientes y del brazo en el jardín del palacio.
+heroFocus: ''
 gallery:
   - src: 01.jpg
     alt: El ramo de algodón, eucalipto y flores granate.
@@ -77,6 +83,7 @@ credits:
     name: Bodas y Eventos
   - role: Peluquería y maquillaje
     name: MT Belleza
+url: ''
 ---
 
 A y M nos contagiaron su pasión por la Navidad, y convertimos su boda en el preámbulo de las fiestas.

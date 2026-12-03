@@ -13,7 +13,7 @@ service: integral
 photographer: JFK Imagen Social
 video: JFK Imagen Social
 season: ''
-cover: DOM Y MARCOS-32.webp
+cover: Dom y Marcos2144Â©JFK.webp
 coverAlt: ''
 coverFocus: ''
 hero: DOM Y MARCOS-35.webp

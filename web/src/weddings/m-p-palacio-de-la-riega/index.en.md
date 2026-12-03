@@ -1,9 +1,14 @@
 ---
 published: true
+home: false
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: M & P
 place: Palacio de la Riega
 description: ''
-order: 2
+order: 80
 service: integral
 photographer: Pelayo Lacazette
 video: Eleven Moments

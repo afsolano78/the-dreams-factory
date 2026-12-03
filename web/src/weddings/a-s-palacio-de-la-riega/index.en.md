@@ -13,7 +13,7 @@ service: ''
 photographer: Jfk imagen Social
 video: Nordinario
 season: ''
-cover: AITANA & STEVEN WEDDING1131©JFK.webp
+cover: AITANA & STEVEN WEDDING0507©JFK.webp
 coverAlt: ''
 coverFocus: ''
 hero: ''

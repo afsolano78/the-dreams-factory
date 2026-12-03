@@ -1,6 +1,6 @@
 ---
 published: true
-home: true
+home: false
 homePosition: 3
 homePhoto: ''
 homeAlt: ''

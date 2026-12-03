@@ -2,7 +2,7 @@
 published: true
 home: true
 homePosition: 5
-homePhoto: R&J_BODA_423.webp
+homePhoto: R&J_BODA_263.webp
 homeAlt: ''
 homeFocus: ''
 couple: R & J

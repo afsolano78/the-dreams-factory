@@ -1,7 +1,10 @@
 ---
 published: true
 home: true
-homePosition: 5
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: G & EJ
 place: Puebloastur
 description: ''

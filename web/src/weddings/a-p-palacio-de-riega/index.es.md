@@ -1,9 +1,14 @@
 ---
 published: true
+home: false
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: A & P
 place: Palacio de Riega
 description: Una boda navideña elegante, con detalles decorativos inspirados en la Navidad y un espectacular árbol como original seating plan. Una celebración donde la decoración navideña se integró con elegancia y personalidad.
-order: 1
+order: 70
 service: integral
 photographer: JFK Imagen Social
 video: JFK Imagen Social

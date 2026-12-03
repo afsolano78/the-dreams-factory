@@ -2,15 +2,23 @@
 published: true
 home: true
 homePosition: 1
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: N & T
 place: Arenas de Cabrales · Picos de Europa
-order: 30
+description: ''
+order: 210
+service: ''
 photographer: David Fernández
 video: Eleven Moments
+season: ''
 cover: portada.jpg
 coverAlt: N y T se besan en una carpa iluminada con guirnaldas.
+coverFocus: ''
 hero: cabecera.jpg
 heroAlt: N y T, del brazo en el interior de la Basílica de Covadonga.
+heroFocus: ''
 gallery:
   - src: 01.jpg
     alt: El novio se abrocha los gemelos.
@@ -83,6 +91,7 @@ credits:
     name: Cuarteto Arpeggio
   - role: DJ y fotomatón
     name: Sonifón
+url: ''
 ---
 
 N y T vivían fuera y soñaban con casarse en Asturias: en la Basílica de Covadonga y, después, en casa, en la finca familiar de Arenas de Cabrales, a los pies de los Picos de Europa.

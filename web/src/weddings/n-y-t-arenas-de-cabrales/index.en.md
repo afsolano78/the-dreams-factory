@@ -2,16 +2,23 @@
 published: true
 home: true
 homePosition: 1
-url: n-and-t-arenas-de-cabrales
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: N & T
 place: Arenas de Cabrales · Picos de Europa
-order: 30
+description: ''
+order: 210
+service: ''
 photographer: David Fernández
 video: Eleven Moments
+season: ''
 cover: portada.jpg
 coverAlt: N and T kiss under a marquee lit with string lights.
+coverFocus: ''
 hero: cabecera.jpg
 heroAlt: N and T, arm in arm inside the Basilica of Covadonga.
+heroFocus: ''
 gallery:
   - src: 01.jpg
     alt: The groom fastens his cufflinks.
@@ -84,6 +91,7 @@ credits:
     name: Cuarteto Arpeggio
   - role: DJ and photo booth
     name: Sonifón
+url: n-and-t-arenas-de-cabrales
 ---
 
 N and T lived abroad and dreamed of getting married in Asturias: at the Basilica of Covadonga and then at home, on the family estate in Arenas de Cabrales, at the foot of the Picos de Europa.

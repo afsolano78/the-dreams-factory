@@ -16,7 +16,7 @@ season: ''
 cover: R&J_BODA_435.webp
 coverAlt: ''
 coverFocus: ''
-hero: R&J_BODA_417.webp
+hero: ''
 heroAlt: ''
 heroFocus: ''
 gallery:

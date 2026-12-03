@@ -2,7 +2,7 @@
 published: true
 home: true
 homePosition: 3
-homePhoto: AITANA & STEVEN WEDDING0507©JFK.webp
+homePhoto: AITANA & STEVEN WEDDING1131©JFK.webp
 homeAlt: ''
 homeFocus: ''
 couple: A&S

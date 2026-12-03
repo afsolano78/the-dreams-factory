@@ -1,9 +1,14 @@
 ---
 published: false
+home: false
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: S&Y
 place: Casona de Amandi
 description: ''
-order: 3
+order: 90
 service: diseno
 photographer: Darío Martínez
 video: Hector Torra

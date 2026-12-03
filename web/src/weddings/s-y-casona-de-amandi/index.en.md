@@ -1,11 +1,11 @@
 ---
-published: false
+published: true
 home: false
 homePosition: null
 homePhoto: ''
 homeAlt: ''
 homeFocus: ''
-couple: S&Y
+couple: S&J
 place: Casona de Amandi
 description: ''
 order: 90

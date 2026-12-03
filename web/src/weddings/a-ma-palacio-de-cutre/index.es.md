@@ -1,7 +1,7 @@
 ---
 published: true
 home: true
-homePosition: 1
+homePosition: 2
 homePhoto: Adela+Miguel_boda_0537_websize.webp
 homeAlt: ''
 homeFocus: 30% vertical

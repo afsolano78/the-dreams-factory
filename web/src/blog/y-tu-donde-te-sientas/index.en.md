@@ -1,5 +1,10 @@
 ---
 published: true
+home: true
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 title: And where are you sitting?
 description: 'An original seating plan adds so much to a wedding’s décor, as long as we don’t forget its real job: helping every guest find their seat.'
 date: 2015-09-28

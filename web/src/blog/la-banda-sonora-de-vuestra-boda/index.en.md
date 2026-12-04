@@ -1,5 +1,10 @@
 ---
 published: true
+home: true
+homePosition: 1
+homePhoto: CHRISTINA Y FERNANDO0183.webp
+homeAlt: ''
+homeFocus: ''
 title: The soundtrack of your wedding
 description: 'Music for the ceremony, the cocktail hour, the party and the first dance: ideas so your songs are invited to your wedding too.'
 date: 2016-03-31

@@ -1,8 +1,10 @@
 ---
 published: true
 home: true
-homePhoto: pagina-principal.jpg
+homePosition: null
+homePhoto: CHRISTINA Y FERNANDO1321©JFK.webp
 homeAlt: An outdoor wedding table with candles, wild flowers and gold-rimmed glasses.
+homeFocus: ''
 title: Planning a wedding in Asturias
 description: More and more couples from elsewhere are choosing Asturias to get married. This is how we plan weddings from a distance without the miles ever showing.
 date: 2017-02-28

@@ -1,8 +1,13 @@
 ---
 couple: Almudena
 order: 90
-place: Palacio de Avilés
+featured: false
 highlight: Contar con The Dreams Factory para la organización integral de nuestra boda fue, sin duda, la mejor decisión que pudimos tomar.
+place: Palacio de Avilés
+wedding: ''
+photo: Captura de pantalla 2026-12-08 a las 10.26.32.webp
+photoFocus: ''
+credit: ''
 ---
 
 El pasado mayo de 2025 nos casamos en la parroquia de San Nicolás y lo celebramos en el Palacio de Avilés. Contar con The Dreams Factory para la organización integral de nuestra boda fue, sin duda, la mejor decisión que pudimos tomar. Además, como vivimos fuera de Asturias, se adaptaron a nuestras visitas, y les agradecimos mucho su flexibilidad.

@@ -1,8 +1,13 @@
 ---
 couple: Almudena
 order: 90
-place: Palacio de Avilés
+featured: false
 highlight: Having The Dreams Factory plan our whole wedding was, without a doubt, the best decision we could have made.
+place: Palacio de Avilés
+wedding: ''
+photo: Captura de pantalla 2026-12-08 a las 10.26.32.webp
+photoFocus: ''
+credit: ''
 ---
 
 Last May, in 2025, we got married at the church of San Nicolás and celebrated at the Palacio de Avilés. Having The Dreams Factory plan our whole wedding was, without a doubt, the best decision we could have made. And since we live outside Asturias, they worked around our visits, and we were very grateful for their flexibility.

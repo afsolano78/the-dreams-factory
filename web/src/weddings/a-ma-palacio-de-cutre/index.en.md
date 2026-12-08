@@ -16,7 +16,7 @@ season: ''
 cover: Adela+Miguel_boda_0552_websize.webp
 coverAlt: ''
 coverFocus: ''
-hero: ''
+hero: Adela+Miguel_boda_0686_websize.webp
 heroAlt: ''
 heroFocus: ''
 gallery:

@@ -85,6 +85,8 @@ collections:
         widget: select
         required: false
         dropdown_threshold: 1
+        # Dos bodas no pueden tener la misma posición (el panel no deja guardar). Vacío no cuenta.
+        unique: true
         i18n: duplicate
         options:
           - { label: '1 · Hueco grande (foto horizontal)', value: 1 }
@@ -93,7 +95,7 @@ collections:
           - { label: '4 · Hueco algo apaisado (foto horizontal)', value: 4 }
           - { label: '5 · Hueco estrecho (foto vertical)', value: 5 }
           - { label: '6 · Hueco casi cuadrado (motivo centrado)', value: 6 }
-        hint: 'El hueco exacto que ocupa (en el móvil cambia el recorte). Con «(Ninguno)», sin posición. No cambia el orden de la página de bodas. Las marcadas sin posición van a los huecos libres, según su «Orden en el listado». Si dos bodas tienen la misma posición, se la queda la de número más bajo en ese orden y la otra cuenta como si no tuviera posición.'
+        hint: 'El hueco exacto que ocupa (en el móvil cambia el recorte). Con «(Ninguno)», sin posición. No cambia el orden de la página de bodas. Las marcadas sin posición van a los huecos libres, según su «Orden en el listado». No se puede repetir: si otra boda ya la tiene, el panel no deja guardar; ponedle antes «(Ninguno)» a esa otra. Al desmarcar una boda, poned también «(Ninguno)» aquí, para dejar libre su posición.'
       - name: homePhoto
         label: Foto para la página principal (opcional)
         widget: image

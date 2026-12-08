@@ -89,9 +89,12 @@ Cómo se llenan los huecos:
    primero); en el blog, las más recientes primero. Si no caben todas, las últimas se quedan fuera.
 3. Si aún quedan huecos, se completan con otras publicadas **sin marcar**, con ese mismo orden.
 
-Si dos tienen la misma posición, se la queda la boda con el número más bajo en **Orden en el listado** o la entrada más
-reciente. La otra cuenta como si no tuviera posición y puede quedarse fuera. Para cambiar una boda por otra, quitad
-primero la posición (o desmarcad) la que sale y poned después la nueva.
+**En bodas, la posición no se puede repetir:** si otra boda ya la tiene (aunque esté desmarcada o en borrador), el panel no
+deja guardar. Para cambiar una boda por otra, poned primero «(Ninguno)» en la posición de la que sale (y desmarcadla) y
+guardad; después poned la posición a la nueva. Al desmarcar una boda, dejad también su posición en «(Ninguno)».
+
+En el blog sí se puede repetir: si dos entradas tienen la misma, se la queda la más reciente y la otra cuenta como si no
+tuviera posición (puede quedarse fuera).
 
 | Posición | Hueco en bodas (ordenador) | Foto recomendada |
 |---|---|---|

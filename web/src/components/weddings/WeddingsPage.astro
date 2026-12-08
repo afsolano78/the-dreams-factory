@@ -3,7 +3,8 @@
   Listado de bodas (/bodas, /en/weddings).
   1. Introducción.
   2. Las bodas en mosaico: columnas con fotos de proporciones distintas y el pie debajo (iniciales, lugar, servicio
-     y fotógrafo). Las que tienen página enlazan a ella; el resto, de momento, avisan de que su galería llegará pronto.
+     y fotógrafo). Se leen por filas, en el orden del listado («Orden en el listado»): arriba, de izquierda a derecha,
+     las primeras; cada boda siguiente va a la columna que antes queda libre (script al final). Las que tienen página enlazan a ella; el resto, de momento, avisan de que su galería llegará pronto.
   3. «Publicadas en»: los reportajes en prensa, con enlace.
   4. El mismo cierre que la portada.
 */
@@ -22,7 +23,7 @@ const { lang } = Astro.props;
 const c = weddingsPage[lang];
 const weddings = await getWeddings();
 const pressLinks = press.filter((l) => l.href);
-/** Proporción de la foto de cada tarjeta según su posición (la misma secuencia que .wed-photo en los estilos). */
+/** Proporción de la foto de cada tarjeta según su posición en el listado (se repite cada cinco). */
 const wedRatio = (i: number) => [4 / 5, 1, 3 / 4, 4 / 3, 2 / 3][i % 5];
 ---
 
@@ -49,7 +50,7 @@ const wedRatio = (i: number) => [4 / 5, 1, 3 / 4, 4 / 3, 2 / 3][i % 5];
           weddings.map((w, i) => {
             const body = (
               <>
-                <div class="wed-photo overflow-hidden">
+                <div class="wed-photo overflow-hidden" style={`aspect-ratio:${wedRatio(i)}`}>
                   <Picture
                     src={w.cover.src}
                     alt={w.cover.alt[lang]}
@@ -108,16 +109,24 @@ const wedRatio = (i: number) => [4 / 5, 1, 3 / 4, 4 / 3, 2 / 3][i % 5];
 
 <style>
 
-  /* Mosaico: columnas con fotos de proporciones distintas. */
-  .wed-masonry { columns: 1; column-gap: 1.75rem; }
-  @media (min-width: 640px) { .wed-masonry { columns: 2; } }
-  @media (min-width: 1024px) { .wed-masonry { columns: 3; column-gap: 2rem; } }
-  .wed-masonry > li { break-inside: avoid; margin-bottom: 2.75rem; }
-  .wed-photo { aspect-ratio: 4 / 5; }
-  .wed-masonry > li:nth-child(5n + 2 of :not([hidden])) .wed-photo { aspect-ratio: 1 / 1; }
-  .wed-masonry > li:nth-child(5n + 3 of :not([hidden])) .wed-photo { aspect-ratio: 3 / 4; }
-  .wed-masonry > li:nth-child(5n + 4 of :not([hidden])) .wed-photo { aspect-ratio: 4 / 3; }
-  .wed-masonry > li:nth-child(5n + 5 of :not([hidden])) .wed-photo { aspect-ratio: 2 / 3; }
+  /*
+    Mosaico: columnas con fotos de proporciones distintas.
+    - Sin JavaScript: columnas de texto (se leen de arriba abajo, columna a columna).
+    - Con JavaScript (.is-rows): rejilla de filas de 1 px en la que cada tarjeta ocupa tantas filas como mide. La
+      rejilla coloca la primera fila de izquierda a derecha y cada boda siguiente en la columna que antes queda libre.
+  */
+  .wed-masonry { --cols: 1; --gap-x: 1.75rem; --gap-y: 2.75rem; columns: var(--cols); column-gap: var(--gap-x); }
+  @media (min-width: 640px) { .wed-masonry { --cols: 2; } }
+  @media (min-width: 1024px) { .wed-masonry { --cols: 3; --gap-x: 2rem; } }
+  .wed-masonry > li { break-inside: avoid; margin-bottom: var(--gap-y); }
+  .wed-masonry.is-rows {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: 1px;
+    column-gap: var(--gap-x);
+    align-items: start;
+  }
+  .wed-masonry.is-rows > li { margin-bottom: 0; padding-bottom: var(--gap-y); }
   .wed-photo :global(picture) { display: block; height: 100%; }
 
   .wed-tag {
@@ -130,3 +139,27 @@ const wedRatio = (i: number) => [4 / 5, 1, 3 / 4, 4 / 3, 2 / 3][i % 5];
     letter-spacing: 0.06em;
   }
 </style>
+
+<script>
+  // Cada tarjeta ocupa tantas filas de 1 px como mide (foto + pie + separación). Se recalcula al cambiar el ancho.
+  const list = document.querySelector<HTMLElement>('[data-wed-list]');
+  if (list) {
+    const items = [...list.children] as HTMLElement[];
+    const layout = () => {
+      const spans = items.map((li) => Math.ceil(li.getBoundingClientRect().height));
+      items.forEach((li, i) => (li.style.gridRowEnd = `span ${spans[i]}`));
+    };
+    list.classList.add('is-rows');
+    layout();
+    let width = list.clientWidth;
+    let frame = 0;
+    new ResizeObserver(() => {
+      if (list.clientWidth === width) return;
+      width = list.clientWidth;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(layout);
+    }).observe(list);
+    // El pie puede cambiar de altura cuando terminan de cargar las fuentes.
+    document.fonts?.ready.then(layout);
+  }
+</script>

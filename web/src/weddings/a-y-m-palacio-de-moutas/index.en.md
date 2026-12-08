@@ -1,7 +1,7 @@
 ---
 published: true
 home: true
-homePosition: 6
+homePosition: null
 homePhoto: ''
 homeAlt: ''
 homeFocus: ''

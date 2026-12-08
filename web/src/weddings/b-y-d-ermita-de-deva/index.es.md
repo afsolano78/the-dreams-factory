@@ -1,7 +1,7 @@
 ---
 published: true
 home: true
-homePosition: 2
+homePosition: null
 couple: B & D
 place: Ermita de Deva · Gijón
 order: 100

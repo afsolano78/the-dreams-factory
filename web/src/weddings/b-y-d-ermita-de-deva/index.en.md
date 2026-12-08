@@ -1,7 +1,7 @@
 ---
 published: true
 home: true
-homePosition: 2
+homePosition: null
 url: b-and-d-ermita-de-deva
 couple: B & D
 place: Ermita de Deva · Gijón

@@ -156,7 +156,7 @@ export const course: Record<Lang, CourseContent> = {
     teachers: {
       eyebrow: 'Quién enseña',
       title: 'Nosotras, *Bea y Vane*',
-      text: 'Nadie mejor que nosotras para la parte más teórica: más de 100 bodas organizadas desde 2015 y formación universitaria en wedding planning y organización de eventos.',
+      text: 'Nadie mejor que nosotras para la parte más teórica: más de 150 bodas organizadas desde 2015 y formación universitaria en wedding planning y organización de eventos.',
       cta: 'Conócenos',
       photo: { src: fotoDocentes, alt: 'Bea y Vane, con traje azul claro, en el jardín del palacio.' },
     },
@@ -267,7 +267,7 @@ export const course: Record<Lang, CourseContent> = {
     teachers: {
       eyebrow: 'Who teaches',
       title: 'Us, *Bea and Vane*',
-      text: 'Who better than us for the theory: more than 100 weddings planned since 2015 and university training in wedding planning and event management.',
+      text: 'Who better than us for the theory: more than 150 weddings planned since 2015 and university training in wedding planning and event management.',
       cta: 'Meet us',
       photo: { src: fotoDocentes, alt: 'Bea and Vane, in light blue suits, in the palace garden.' },
     },

@@ -99,7 +99,7 @@ export const about: Record<Lang, AboutContent> = {
     },
     figures: [
       { value: `+${yearsPlanning}`, label: 'Años organizando bodas' },
-      { value: '+100', label: 'Bodas organizadas' },
+      { value: '+150', label: 'Bodas organizadas' },
       { value: '3', label: 'Ediciones de nuestro curso' },
       { value: 'Asturias', label: 'Donde trabajamos' },
     ],
@@ -173,7 +173,7 @@ export const about: Record<Lang, AboutContent> = {
     },
     figures: [
       { value: `${yearsPlanning}+`, label: 'Years planning weddings' },
-      { value: '100+', label: 'Weddings planned' },
+      { value: '150+', label: 'Weddings planned' },
       { value: '3', label: 'Editions of our course' },
       { value: 'Asturias', label: 'Where we work' },
     ],

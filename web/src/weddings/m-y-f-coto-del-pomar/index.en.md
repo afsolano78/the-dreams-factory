@@ -1,16 +1,24 @@
 ---
 published: true
-url: m-and-f-coto-del-pomar
+home: false
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: M & F
 place: Hotel Coto del Pomar
-order: 40
+description: ''
+order: 70
+service: ''
 photographer: Pedro Mon
+video: ''
 season: Autumn
 cover: portada.jpg
 coverAlt: M and F in front of stone ruins covered in greenery.
 coverFocus: 30% 60%
 hero: cabecera.jpg
 heroAlt: M and F kiss at the lookout, with the Cantabrian Sea behind.
+heroFocus: ''
 gallery:
   - src: 01.jpg
     alt: The bride’s lace gown being fastened.
@@ -75,6 +83,7 @@ credits:
     name: Varsovia
   - role: DJ
     name: Siapro
+url: m-and-f-coto-del-pomar
 ---
 
 A wedding facing the Cantabrian Sea: M and F were married on the clifftop, among autumn flowers in burgundy and rust, with the sea as their backdrop.

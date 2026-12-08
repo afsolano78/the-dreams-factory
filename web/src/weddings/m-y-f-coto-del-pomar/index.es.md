@@ -1,15 +1,24 @@
 ---
 published: true
+home: false
+homePosition: null
+homePhoto: ''
+homeAlt: ''
+homeFocus: ''
 couple: M & F
 place: Hotel Coto del Pomar
-order: 40
+description: ''
+order: 70
+service: ''
 photographer: Pedro Mon
+video: ''
 season: Otoño
 cover: portada.jpg
 coverAlt: M y F, ante unas ruinas de piedra cubiertas de vegetación.
 coverFocus: 30% 60%
 hero: cabecera.jpg
 heroAlt: M y F se besan en el mirador, con el Cantábrico de fondo.
+heroFocus: ''
 gallery:
   - src: 01.jpg
     alt: Le abrochan a la novia el vestido de encaje.
@@ -74,6 +83,7 @@ credits:
     name: Varsovia
   - role: DJ
     name: Siapro
+url: ''
 ---
 
 Una boda frente al Cantábrico: M y F se casaron al borde del acantilado, entre flores de otoño en tonos granate y teja, con el mar de fondo.

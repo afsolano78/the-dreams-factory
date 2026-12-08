@@ -4,7 +4,7 @@ home: true
 homePosition: 6
 homePhoto: CHRISTINA Y FERNANDO0156.webp
 homeAlt: ''
-homeFocus: 50% 100%
+homeFocus: 50% 0%
 couple: F&C
 place: Palacio de Cutre
 description: ''

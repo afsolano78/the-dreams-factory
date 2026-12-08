@@ -4,7 +4,7 @@ home: true
 homePosition: 4
 homePhoto: Alejandra & Peter ©JFK0285.webp
 homeAlt: ''
-homeFocus: 30% abajo. Que se vean los zapatos
+homeFocus: 50% 70%
 couple: A&P
 place: Palacio Ruaquince. Oviedo
 description: ''

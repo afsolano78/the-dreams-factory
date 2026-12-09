@@ -11,4 +11,4 @@
  * robots.txt indica el mapa del sitio. Resto de pasos del lanzamiento: LANZAMIENTO.md.
  */
 export const SITE = 'https://thedreamsfactory.es';
-export const INDEXABLE = false;
+export const INDEXABLE = true;

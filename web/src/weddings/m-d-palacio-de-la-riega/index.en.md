@@ -16,7 +16,7 @@ season: ''
 cover: Dom y Marcos2144Â©JFK.webp
 coverAlt: ''
 coverFocus: ''
-hero: DOM Y MARCOS-46.webp
+hero: Dom y Marcos2335Â©JFK.webp
 heroAlt: ''
 heroFocus: ''
 gallery:

@@ -38,11 +38,18 @@ const MAX_BODY = 60_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^[+()\d\s.-]{6,}$/;
 
+// Verificación de Google Search Console (heredada de la web antigua). Se sirve aquí y no como archivo de public/
+// porque Cloudflare redirigiría «.html» a la dirección sin extensión, y Google necesita leerla tal cual.
+const GOOGLE_VERIFICATION = '/google12aa6c6d9fbf8e94.html';
+
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
 export default {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const route = new URL(request.url).pathname.replace(/\/$/, '');
+    if (route === GOOGLE_VERIFICATION) {
+      return new Response(`google-site-verification: ${GOOGLE_VERIFICATION.slice(1)}`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    }
     if (route === '/api/contacto') return contact(request, env);
     if (route === '/api/instagram') return instagramFeed(env, ctx);
     if (route.startsWith('/api/instagram/img/')) return instagramImage(route.slice('/api/instagram/img/'.length), env);

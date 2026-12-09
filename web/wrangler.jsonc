@@ -13,8 +13,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Solo el formulario pasa por el Worker; las páginas se sirven directamente.
-    "run_worker_first": ["/api/*"],
+    // Solo /api/* y la verificación de Google pasan por el Worker; las páginas se sirven directamente.
+    "run_worker_first": ["/api/*", "/google12aa6c6d9fbf8e94.html"],
     // Rutas sin archivo: se muestra la página 404 propia (dist/404.html).
     "not_found_handling": "404-page",
     // /servicios → /servicios/ (las páginas se generan como carpeta/index.html).

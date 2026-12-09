@@ -22,9 +22,11 @@ export function coverSizes(src: ImageMetadata, box: number, sizes: string): stri
   return sizes
     .split(',')
     .map((part) => {
+      // «(min-width: 1024px) 30vw» o «calc(89.6vw - 6px)»: la condición, si la hay, es el primer paréntesis.
       const p = part.trim();
-      const i = p.lastIndexOf(' ');
-      return i < 0 ? `calc(${p} * ${k})` : `${p.slice(0, i)} calc(${p.slice(i + 1)} * ${k})`;
+      const media = p.startsWith('(') ? p.slice(0, p.indexOf(')') + 1) : '';
+      const length = p.slice(media.length).trim();
+      return `${media ? `${media} ` : ''}calc(${length} * ${k})`;
     })
     .join(', ');
 }

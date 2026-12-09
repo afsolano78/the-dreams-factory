@@ -25,6 +25,14 @@ const weddings = await getWeddings();
 const pressLinks = press.filter((l) => l.href);
 /** Proporción de la foto de cada tarjeta según su posición en el listado (se repite cada cinco). */
 const wedRatio = (i: number) => [4 / 5, 1, 3 / 4, 4 / 3, 2 / 3][i % 5];
+/**
+ * Ancho real de cada tarjeta, para que el navegador no pida fotos mayores de lo necesario. Sale de .container-brand
+ * (márgenes de unos 5,2vw + 3px a cada lado, máximo 1440px) y de las columnas y huecos de .wed-masonry (abajo).
+ */
+const WED_SIZES =
+  '(min-width: 1440px) 410px, (min-width: 1024px) calc(29.9vw - 23px), (min-width: 640px) calc(44.8vw - 17px), calc(89.6vw - 6px)';
+/** Anchos generados: escalones cortos para que el navegador elija uno cercano a lo que necesita. */
+const WED_WIDTHS = [360, 480, 640, 800, 960];
 ---
 
 <BaseLayout lang={lang} routeKey="weddings" title={c.meta.title} description={c.meta.description}>
@@ -54,10 +62,10 @@ const wedRatio = (i: number) => [4 / 5, 1, 3 / 4, 4 / 3, 2 / 3][i % 5];
                   <Picture
                     src={w.cover.src}
                     alt={w.cover.alt[lang]}
-                    widths={coverWidths(w.cover.src, wedRatio(i), [480, 720, 960])}
-                    sizes={coverSizes(w.cover.src, wedRatio(i), '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw')}
+                    widths={coverWidths(w.cover.src, wedRatio(i), WED_WIDTHS)}
+                    sizes={coverSizes(w.cover.src, wedRatio(i), WED_SIZES)}
                     formats={['avif', 'webp']}
-                    loading={i < 3 ? 'eager' : 'lazy'}
+                    loading={i === 0 ? 'eager' : 'lazy'}
                     fetchpriority={i === 0 ? 'high' : undefined}
                     class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
                     style={w.cover.focus ? `object-position:${w.cover.focus}` : undefined}

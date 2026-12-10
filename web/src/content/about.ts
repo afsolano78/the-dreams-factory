@@ -11,7 +11,7 @@ import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n/routes';
 import { yearsPlanning } from './brand';
 import fotoJardin from '../assets/photos/nosotras-bea-vane.jpg';
-import fotoFurgoneta from '../assets/photos/nosotras/furgoneta.jpg';
+import fotoSalon from '../assets/photos/nosotras/bea-vane-salon.jpg';
 import fotoBea from '../assets/photos/nosotras/bea.jpg';
 import fotoVane from '../assets/photos/nosotras/vane.jpg';
 import fotoCurso from '../assets/photos/curso-edicion.jpg';
@@ -57,7 +57,7 @@ export const about: Record<Lang, AboutContent> = {
         'Muy pronto supieron que juntas podían llegar más lejos. Unieron sus pasiones, apostaron por seguir creciendo, se formaron y se especializaron con un mismo propósito: construir algo único.',
         'Así, con ilusión, compromiso y la confianza de caminar en la misma dirección, fueron dando forma al tándem perfecto, donde el talento de cada una se convierte en la fuerza de ambas.',
       ],
-      photo: { src: fotoFurgoneta, alt: 'Vane, a la izquierda, y Bea, sentadas en una furgoneta antigua decorada con flores secas y plumeros.' },
+      photo: { src: fotoSalon, alt: 'Bea, de pie, y Vane, sentada a su lado, sonríen en un salón de bodas con lámparas de cristal y guirnaldas de luces en el techo.', focus: '50% 75%' },
     },
     timeline: {
       eyebrow: 'Nuestro camino',
@@ -131,7 +131,7 @@ export const about: Record<Lang, AboutContent> = {
         'They soon realised that together they could go further. They brought their passions together, committed to keep growing, and trained and specialised with one shared purpose: to build something unique.',
         'And so, with enthusiasm, commitment and the confidence of walking in the same direction, they shaped the perfect team, where each one’s talent becomes the strength of both.',
       ],
-      photo: { src: fotoFurgoneta, alt: 'Vane, on the left, and Bea, sitting in a vintage camper van decorated with dried flowers and pampas grass.' },
+      photo: { src: fotoSalon, alt: 'Bea, standing, and Vane, seated beside her, smile in a wedding hall with crystal chandeliers and fairy lights on the ceiling.', focus: '50% 75%' },
     },
     timeline: {
       eyebrow: 'Our journey',

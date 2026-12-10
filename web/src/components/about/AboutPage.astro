@@ -57,15 +57,17 @@ const pos = (focus?: string) => (focus ? `object-position:${focus}` : undefined)
   <section class="section-y bg-white">
     <div class="container-brand flex flex-col gap-16 md:gap-20">
       <div class="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
-        <!-- La foto, detrás del texto también en móvil (así no van seguidas la del principio y esta). -->
-        <div class="order-2 overflow-hidden" data-reveal>
+        <!-- En móvil, la foto va detrás del texto (así no van seguidas la del principio y esta); en pantalla grande, a la
+             izquierda, al revés que la de arriba. -->
+        <div class="order-2 overflow-hidden md:order-first" data-reveal>
           <Picture
             src={c.story.photo.src}
             alt={c.story.photo.alt}
-            widths={[560, 800, 1024]}
-            sizes="(min-width: 768px) 45vw, 100vw"
+            widths={coverWidths(c.story.photo.src, 4 / 5, [560, 800, 1120])}
+            sizes={coverSizes(c.story.photo.src, 4 / 5, '(min-width: 768px) 45vw, 100vw')}
             formats={['avif', 'webp']}
-            class="aspect-[1024/927] w-full object-cover"
+            class="aspect-[4/5] w-full object-cover"
+            style={pos(c.story.photo.focus)}
           />
         </div>
         <div class="flex flex-col gap-6">

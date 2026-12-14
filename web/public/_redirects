@@ -1,5 +1,7 @@
 # Redirecciones de la web antigua (Drupal 7) a la nueva. Generado por un script a partir de la base de datos
 # antigua (tabla url_alias). Formato de Cloudflare: origen destino código.
+# Si un destino no existe al construir la web (una boda o entrada despublicada), astro.config.mjs lo cambia por su
+# sección (/blog/ o /bodas/) para que no acabe en un 404.
 
 # Blog: entradas pasadas a la web nueva
 /nuestro-curso-wedding-planner-experience /blog/nuestro-curso-the-wedding-planner-experience/ 301
@@ -109,8 +111,15 @@
 /mesa-ganadora-mi-boda-rocks-experience-oviedo /blog/ 301
 /sunday-love-o-un-domingo-lleno-de-amor /blog/ 301
 
+# Páginas de listado de la web antigua (aparecieron como 404 en Search Console, dic. 2026)
+/blogs /blog/ 301
+/dicendenosotros /opiniones/ 301
+/trabajos /bodas/ 301
+
 # Al final: las reglas con * van detrás de las exactas (más rápido en Cloudflare).
 /blogs/* /blog/ 301
+# Feeds RSS de categorías de Drupal
+/taxonomy/* /blog/ 301
 # Categorías, la tienda antigua y perfiles de usuario de Drupal
 /blog-categories/* /blog/ 301
 /portfolio-categories/* /bodas/ 301

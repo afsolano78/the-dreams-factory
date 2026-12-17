@@ -48,6 +48,14 @@
 /ds2 /bodas/ 301
 /ds3 /bodas/ 301
 /ds4 /bodas/ 301
+# Bodas antiguas que no se han pasado (faltaban; vistas en dic. 2026)
+/i-y-l-boda-en-el-castillo-de-san-cucao /bodas/ 301
+/lya-boda-en-el-castillo-de-san-cucao /bodas/ 301
+/nym-boda-en-la-posada-del-marques /bodas/ 301
+/m-g-boda-en-ribadesella /bodas/ 301
+/j-d-boda-en-el-palacio-de-la-riega /bodas/ 301
+/pw-boda-en-el-palacio-de-meres /bodas/ 301
+/mo-boda-en-el-parador-de-cangas-de-on%C3%ADs /bodas/ 301
 
 # Opiniones
 /aida-y-adri%C3%A1n /opiniones/ 301
@@ -72,6 +80,9 @@
 /tu-idea-nuestro-plan /servicios/#celebraciones 301
 /el-formato /curso-wedding-planner/ 301
 /el-temario-y-los-docentes /curso-wedding-planner/ 301
+/the-wedding-planner-experience /curso-wedding-planner/ 301
+/el-temario /curso-wedding-planner/ 301
+/el-aula /curso-wedding-planner/ 301
 
 # Tutorías online: ya no se ofrecen (a Servicios)
 /las-tutor%C3%ADas-dreams-factory /servicios/ 301
@@ -110,6 +121,7 @@
 /callejeando-callejeando /blog/ 301
 /mesa-ganadora-mi-boda-rocks-experience-oviedo /blog/ 301
 /sunday-love-o-un-domingo-lleno-de-amor /blog/ 301
+/sunday-love-o-un-domingo-lleno-de-amor-en-finca-villa-mar%C3%ADa /blog/ 301
 
 # Páginas de listado de la web antigua (aparecieron como 404 en Search Console, dic. 2026)
 /blogs /blog/ 301
